@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I Segreti dei Professionisti — Soavitas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #080808; --card: #121210; --card-hover: #1a1a14;
+      --gold: #c9a96e; --gold-light: #e2c99a;
+      --white: #f5f0ea; --muted: #6a6458; --border: #222018;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: "Jost", sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; cursor: none; }
+    @media(max-width:600px){ body{cursor:auto;} .cursor,.cursor-ring{display:none!important;} }
+    .cursor { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+    .cursor-ring { position:fixed; width:32px; height:32px; border:1px solid rgba(201,169,110,0.4); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+
+    header { position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:3rem 2rem 4rem; overflow:hidden; }
+    .header-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%,rgba(201,169,110,.07) 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(201,169,110,.04) 0%,transparent 45%),linear-gradient(160deg,#0a0a08 0%,#0f0e0a 40%,#080808 100%); }
+    .header-grain { position:absolute; inset:0; opacity:.03; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .logo { position:absolute; top:2.5rem; left:2rem; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.5rem; font-weight:300; color:var(--white); z-index:1; opacity:0; animation:fadeUp 1s ease .1s forwards; }
+    .header-tag { position:absolute; top:2.8rem; right:2rem; font-size:.55rem; font-weight:200; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); z-index:1; opacity:0; animation:fadeUp 1s ease .3s forwards; }
+    .header-content { position:relative; z-index:1; }
+    .header-eyebrow { font-size:.55rem; font-weight:200; letter-spacing:.35em; text-transform:uppercase; color:var(--gold); margin-bottom:1.8rem; display:flex; align-items:center; gap:1rem; opacity:0; animation:fadeUp 1s ease .5s forwards; }
+    .header-eyebrow::before { content:""; display:block; width:2.5rem; height:1px; background:var(--gold); }
+    h1 { font-family:"Cormorant Garamond",serif; font-size:clamp(2.8rem,11vw,5.5rem); font-weight:300; line-height:1.05; opacity:0; animation:fadeUp 1.2s ease .7s forwards; }
+    h1 em { font-style:italic; color:var(--gold); display:block; }
+    .header-byline { margin-top:2rem; font-size:.7rem; font-weight:200; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); opacity:0; animation:fadeUp 1s ease 1s forwards; }
+    .scroll-indicator { position:absolute; bottom:2.5rem; right:2rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; opacity:0; animation:fadeUp 1s ease 1.3s forwards; z-index:1; }
+    .scroll-indicator span { font-size:.5rem; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); writing-mode:vertical-rl; }
+    .scroll-line { width:1px; height:3rem; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    nav { position:sticky; top:0; z-index:100; background:rgba(8,8,8,.96); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); padding:0 2rem; display:flex; overflow-x:auto; scrollbar-width:none; }
+    nav::-webkit-scrollbar { display:none; }
+    nav a { font-size:.55rem; font-weight:300; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); text-decoration:none; white-space:nowrap; padding:1.3rem 1.2rem; border-bottom:2px solid transparent; transition:color .3s,border-color .3s; cursor:pointer; }
+    nav a:hover, nav a.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+    main { padding-bottom:8rem; }
+    .category { padding:6rem 2rem 0; scroll-margin-top:60px; }
+    .category-intro { margin-bottom:2rem; display:flex; align-items:flex-start; gap:1.5rem; }
+    .category-number { font-family:"Cormorant Garamond",serif; font-size:3.5rem; font-weight:300; color:var(--border); line-height:1; font-style:italic; flex-shrink:0; margin-top:-.3rem; }
+    .category-text h2 { font-family:"Cormorant Garamond",serif; font-size:clamp(1.6rem,5vw,2.8rem); font-weight:300; line-height:1.1; }
+    .category-text h2 em { font-style:italic; color:var(--gold); }
+    .category-divider { width:100%; height:1px; background:linear-gradient(to right,var(--gold),transparent); margin-bottom:2rem; opacity:.3; }
+
+    .products-scroll-wrap { position:relative; }
+    .products { display:flex; gap:1px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; background:var(--border); }
+    .products::-webkit-scrollbar { display:none; }
+    .scroll-arrow { position:absolute; top:80px; background:rgba(8,8,8,.9); border:1px solid var(--border); color:var(--gold); width:2.5rem; height:2.5rem; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:1.2rem; transition:background .3s,border-color .3s; user-select:none; }
+    .scroll-arrow:hover { background:var(--card-hover); border-color:var(--gold); }
+    .scroll-arrow.left { left:.5rem; }
+    .scroll-arrow.right { right:.5rem; }
+    .scroll-dots { display:flex; justify-content:center; gap:.4rem; margin-top:1.2rem; }
+    .scroll-dot { width:4px; height:4px; border-radius:50%; background:var(--border); transition:background .3s,transform .3s; }
+    .scroll-dot.active { background:var(--gold); transform:scale(1.4); }
+
+    .product { background:var(--card); flex:0 0 280px; scroll-snap-align:start; display:flex; flex-direction:column; transition:background .4s; position:relative; overflow:hidden; }
+    @media(min-width:600px){ .product{flex:0 0 320px;} }
+    .product::after { content:""; position:absolute; bottom:0; left:0; right:0; height:1px; background:linear-gradient(to right,var(--gold),transparent); transform:scaleX(0); transform-origin:left; transition:transform .5s; }
+    .product:hover { background:var(--card-hover); }
+    .product:hover::after { transform:scaleX(1); }
+
+    .product-placeholder {
+      width:100%; height:160px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, #1a1a14, #0f0f0b);
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .product-placeholder::before {
+      content:''; position:absolute; inset:0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.06) 0%, transparent 70%);
+    }
+    .product-placeholder span {
+      font-family:"Cormorant Garamond",serif;
+      font-style:italic; font-size:1.1rem;
+      color: rgba(201,169,110,0.4);
+      letter-spacing: 0.05em;
+      position: relative; z-index: 1;
+    }
+
+    .product-body { padding:1.6rem; display:flex; flex-direction:column; gap:.7rem; flex:1; }
+    .product-name { font-family:"Cormorant Garamond",serif; font-size:1.2rem; font-weight:400; line-height:1.3; color:#f0ebe3; }
+    .product-desc { font-size:.83rem; font-weight:300; color:#b8b0a0; line-height:1.85; flex:1; }
+    .product-note { font-size:.78rem; font-weight:300; font-style:italic; color:#9a9080; line-height:1.75; padding-top:.6rem; border-top:1px solid var(--border); }
+    .product-cta { display:inline-flex; align-items:center; gap:.8rem; font-size:.55rem; font-weight:400; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); text-decoration:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border); transition:gap .3s,color .3s; }
+    .product-cta:hover { gap:1.2rem; color:var(--gold-light); }
+    .product-cta::after { content:"→"; }
+
+    footer { margin-top:6rem; padding:3rem 2rem; border-top:1px solid var(--border); }
+    .footer-logo { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.3rem; color:var(--white); margin-bottom:.4rem; }
+    .footer-tagline { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:2rem; }
+    .disclaimer { font-size:.62rem; font-weight:200; color:var(--muted); line-height:1.9; max-width:560px; padding-top:2rem; border-top:1px solid var(--border); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .9s ease,transform .9s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media(min-width:900px){ header,.category,footer{padding-left:4rem;padding-right:4rem;} nav{padding:0 4rem;} .logo{left:4rem;} .header-tag{right:4rem;} }
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<header>
+  <div class="header-bg"></div><div class="header-grain"></div>
+  <div class="logo">Soavitas</div>
+  <div class="header-tag">Selezione Esclusiva</div>
+  <div class="header-content">
+    <div class="header-eyebrow">Prodotti testati · Scelti con cura</div>
+    <h1>I Segreti<br><em>dei Professionisti</em></h1>
+    <p class="header-byline">by Soavitas</p>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-line"></div><span>Scorri</span></div>
+</header>
+
+<nav>
+  <a href="#atmosfera">Atmosfera</a>
+  <a href="#cute">Cute Delicata</a>
+  <a href="#postop">Post Op</a>
+  <a href="#integratori">Integratori</a>
+</nav>
+
+<main>
+
+<section class="category reveal" id="atmosfera">
+  <div class="category-intro"><div class="category-number">01</div><div class="category-text"><h2>Atmosfera<br><em>&amp; Rituali</em></h2></div></div>
+  <div class="category-divider"></div>
+  <div class="products-scroll-wrap">
+    <div class="scroll-arrow left" onclick="scrollProducts(this,-1)">&#8249;</div>
+    <div class="products" id="scroll-01">
+      <div class="product"><div class="product-body"><div class="product-name">TWG Royal Darjeeling — Tè Nero Pregiato</div><div class="product-desc">Un tè che è già un rituale. Le bustine in cotone cucite a mano, le note di albicocca matura, la confezione curata — tutto invita a fermarsi un momento e prendersi cura di sé.</div><div class="product-note">I nostri clienti lo adorano perché trasforma anche i momenti più semplici della giornata in una piccola pausa di lusso.</div><a href="https://amzn.to/4vgmrmq" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">TWG Crème Caramel — Rooibos</div><div class="product-desc">Morbido, avvolgente, senza teina. Un tè da sera, da coccola, da momento solo tuo. Le note di caramello caldo lo rendono quasi un dessert da bere — senza sensi di colpa.</div><div class="product-note">I nostri clienti lo amano perché è il tè che mettono in borsa quando vengono da noi.</div><a href="https://amzn.to/4dFb9Cr" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Culti Milano Tessuto — Ricarica Diffusore</div><div class="product-desc">L'essenza che profuma gli ambienti più eleganti. Note di cotone, gelsomino e muschio che avvolgono ogni stanza in un'atmosfera di cura e raffinatezza.</div><div class="product-note">I nostri clienti lo amano perché ricrea quella sensazione di entrare in un posto bello dove qualcuno si è preso cura di tutto.</div><a href="https://amzn.to/3PUICj7" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Crespi Milano — Profumatore Bucato Latte e Vaniglia</div><div class="product-desc">Il profumo che rimane. Note avvolgenti di latte e vaniglia che restano sui tessuti e accompagnano la giornata. Trasforma il momento del bucato in un piccolo rituale di cura.</div><div class="product-note">I nostri clienti lo amano perché è quello che sentono addosso dopo una giornata da noi.</div><a href="https://amzn.to/4a3mhXv" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+    </div>
+    <div class="scroll-arrow right" onclick="scrollProducts(this,1)">&#8250;</div>
+    <div class="scroll-dots" id="dots-01"></div>
+  </div>
+</section>
+
+<section class="category reveal" id="cute">
+  <div class="category-intro"><div class="category-number">02</div><div class="category-text"><h2>Cute Fragile<br><em>&amp; Delicata</em></h2></div></div>
+  <div class="category-divider"></div>
+  <div class="products-scroll-wrap">
+    <div class="scroll-arrow left" onclick="scrollProducts(this,-1)">&#8249;</div>
+    <div class="products" id="scroll-02">
+      <div class="product"><div class="product-body"><div class="product-name">Eucerin Aquaphor SOS — Balsamo Labbra</div><div class="product-desc">Piccolo, discreto, indispensabile. Ripara le labbra screpolate in 60 secondi. Lo consigliamo perché è uno di quei prodotti semplici che funzionano davvero, senza promesse esagerate.</div><div class="product-note">I nostri clienti lo amano perché basta una passata prima di dormire per ritrovarsi le labbra morbide al mattino.</div><a href="https://amzn.to/4dQMDx1" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Aquaphor Baby Healing Balm Stick — Avocado &amp; Karitè</div><div class="product-desc">Nato per i più piccoli, amato da tutti. Un multitasking silenzioso — labbra, cuticole, zone secche, piccole irritazioni. Formula senza profumo, arricchita con olio di avocado e burro di karitè.</div><div class="product-note">I nostri clienti lo amano perché finisce in borsa, in comodino e in bagno — uno non basta mai.</div><a href="https://amzn.to/4ubyaSx" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Uriage DS Hair — Shampoo Antiforfora Cuoio Capelluto Secco</div><div class="product-desc">Dermatologico, efficace, rispettoso. La formula con acido lattico agisce sulla forfora secca purificando il cuoio capelluto senza aggredirlo. Prendersi cura dei capelli inizia dalla cute.</div><div class="product-note">I nostri clienti lo amano perché funziona già dalle prime applicazioni.</div><a href="https://amzn.to/3PAvEXU" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">BioDerm Pasta Barriera con Ossido di Zinco</div><div class="product-desc">Una protezione silenziosa e concreta. Pasta barriera professionale — lenitiva, protettiva, adatta alle pelli più delicate. Crea uno scudo naturale contro l'umidità e le irritazioni.</div><div class="product-note">I nostri clienti lo amano perché funziona davvero — e sapere di avere il prodotto giusto dà tranquillità.</div><a href="https://amzn.to/435Vd67" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+    </div>
+    <div class="scroll-arrow right" onclick="scrollProducts(this,1)">&#8250;</div>
+    <div class="scroll-dots" id="dots-02"></div>
+  </div>
+</section>
+
+<section class="category reveal" id="postop">
+  <div class="category-intro"><div class="category-number">03</div><div class="category-text"><h2>Post Op<br><em>&amp; Emicrania</em></h2></div></div>
+  <div class="category-divider"></div>
+  <div class="products-scroll-wrap">
+    <div class="scroll-arrow left" onclick="scrollProducts(this,-1)">&#8249;</div>
+    <div class="products" id="scroll-03">
+      <div class="product"><div class="product-body"><div class="product-name">Neurocuffia — Cuffia Terapeutica per Emicrania</div><div class="product-desc">Ideata da medici, pensata per chi conosce il dolore. Combina pressione e terapia del freddo per alleviare l'emicrania senza farmaci. Si indossa, avvolge la testa e lascia agire.</div><div class="product-note">I nostri clienti lo amano perché è il primo prodotto che li fa sentire di avere finalmente il controllo.</div><a href="https://amzn.to/433X9w8" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Puressentiel Emicrapure — Stick Oli Essenziali</div><div class="product-desc">Piccolo, potente, sempre in borsa. Agisce in pochi secondi sulle tempie — oli essenziali naturali che danno sollievo immediato alle sensazioni dolorose dell'emicrania.</div><div class="product-note">I nostri clienti lo amano perché basta un gesto — e quella sensazione di freddo e sollievo è quasi immediata.</div><a href="https://amzn.to/4dU2iM7" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Frida Mom — Cerotti Silicone per Cicatrici</div><div class="product-desc">La cura della cicatrice inizia subito dopo l'intervento. I cerotti in silicone riutilizzabili appiattiscono, ammorbidiscono e schiariscono le cicatrici nel tempo — discreti, confortevoli sulla pelle sensibile.</div><div class="product-note">I nostri clienti lo amano perché si dimentica di averlo addosso — e i risultati si vedono settimana dopo settimana.</div><a href="https://amzn.to/4fc72z1" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">REVÉE — Cuscinetto Compressivo Post Addominoplastica</div><div class="product-desc">Un alleato indispensabile nel recupero. Distribuisce la pressione della guaina compressiva in modo uniforme, riducendo il dolore e prevenendo le irregolarità post-operatorie.</div><div class="product-note">I nostri clienti lo amano perché cambia completamente la tollerabilità della guaina — chi l'ha provata non torna indietro.</div><a href="https://amzn.to/4uIqOah" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">LIPOELASTIC — Fascia Compressiva Post-Operatoria</div><div class="product-desc">Raccomandata dai chirurghi. Lo standard professionale per il post-operatorio di orecchie e viso — materiale medicale traspirante e regolabile, pensato per la guarigione con la giusta pressione.</div><div class="product-note">I nostri clienti lo amano perché è quello che vedono usare dai professionisti — e finalmente possono averlo anche a casa.</div><a href="https://amzn.to/3PS9MXR" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+    </div>
+    <div class="scroll-arrow right" onclick="scrollProducts(this,1)">&#8250;</div>
+    <div class="scroll-dots" id="dots-03"></div>
+  </div>
+</section>
+
+<section class="category reveal" id="integratori">
+  <div class="category-intro"><div class="category-number">04</div><div class="category-text"><h2>Integratori<br><em>per il Recupero</em></h2></div></div>
+  <div class="category-divider"></div>
+  <div class="products-scroll-wrap">
+    <div class="scroll-arrow left" onclick="scrollProducts(this,-1)">&#8249;</div>
+    <div class="products" id="scroll-04">
+      <div class="product"><div class="product-body"><div class="product-name">Abbott Abound — Aminoacidi, Arginina, Glutammina &amp; HMB</div><div class="product-desc">Un integratore pensato per chi sta recuperando. La formula combina aminoacidi essenziali per supportare la massa muscolare e favorire la guarigione dei tessuti — senza glutine, senza lattosio.</div><div class="product-note">I nostri clienti lo amano perché è pratico, si porta ovunque in bustina e si sente la differenza nelle settimane post-intervento.</div><a href="https://amzn.to/4uYV3tP" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+      <div class="product"><div class="product-body"><div class="product-name">Metagenics B-Dyn — Complesso Vitamine Gruppo B</div><div class="product-desc">Il supporto che il corpo chiede dopo un intervento. Integratore professionale con 7 vitamine del gruppo B in forma attiva — sostiene il sistema nervoso, riduce stanchezza e affaticamento.</div><div class="product-note">I nostri clienti lo amano perché è quello che prescrivono i medici — e finalmente sanno dove trovarlo facilmente.</div><a href="https://amzn.to/4o8q2kj" class="product-cta" target="_blank" rel="nofollow">Vedi su Amazon</a></div></div>
+    </div>
+    <div class="scroll-arrow right" onclick="scrollProducts(this,1)">&#8250;</div>
+    <div class="scroll-dots" id="dots-04"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">Soavitas</div>
+  <div class="footer-tagline">La cura che merita, per Lei e per chi ama</div>
+  <p class="disclaimer">In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. I prodotti consigliati sono stati selezionati personalmente dal team Soavitas e riflettono la nostra esperienza professionale quotidiana.</p>
+</footer>
+
+<script>
+  const cursor=document.getElementById("cursor"),ring=document.getElementById("cursorRing");
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+"px";cursor.style.top=my+"px";});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop);})();
+  document.querySelectorAll("a").forEach(el=>{
+    el.addEventListener("mouseenter",()=>{cursor.style.width="16px";cursor.style.height="16px";ring.style.width="48px";ring.style.height="48px";});
+    el.addEventListener("mouseleave",()=>{cursor.style.width="8px";cursor.style.height="8px";ring.style.width="32px";ring.style.height="32px";});
+  });
+  function scrollProducts(btn,dir){
+    const track=btn.parentElement.querySelector(".products");
+    const w=track.querySelector(".product").offsetWidth+1;
+    track.scrollBy({left:dir*w,behavior:"smooth"});
+  }
+  function initDots(id){
+    const track=document.getElementById(id);
+    const num=id.split("-")[1];
+    const dotsEl=document.getElementById("dots-"+num);
+    track.querySelectorAll(".product").forEach((_,i)=>{
+      const d=document.createElement("div");
+      d.className="scroll-dot"+(i===0?" active":"");
+      dotsEl.appendChild(d);
+    });
+    track.addEventListener("scroll",()=>{
+      const w=track.querySelector(".product").offsetWidth+1;
+      const idx=Math.round(track.scrollLeft/w);
+      dotsEl.querySelectorAll(".scroll-dot").forEach((d,i)=>d.classList.toggle("active",i===idx));
+    });
+  }
+  ["scroll-01","scroll-02","scroll-03","scroll-04"].forEach(initDots);
+  const sections=document.querySelectorAll(".category");
+  const navLinks=document.querySelectorAll("nav a");
+  sections.forEach(s=>new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove("active"));const a=document.querySelector(`nav a[href="#${e.target.id}"]`);if(a)a.classList.add("active");}});
+  },{threshold:0.3}).observe(s));
+  document.querySelectorAll(".reveal").forEach(r=>new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible");});
+  },{threshold:0.08}).observe(r));
+</script>
+</body>
+</html>
